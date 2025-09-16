@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Tapalavras - Edição Híbrida</title>
+        <!-- Tailwind CSS para estilização rápida e responsiva -->
+        <script src="https://cdn.tailwindcss.com"></script>
+        <!-- Tone.js para efeitos sonoros sem arquivos de áudio -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.7.77/Tone.js"></script>
+        <!-- Fontes do Google para um visual mais agradável -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+        <style>
+                /* Estilos personalizados e animações */
+                body {
+                        font-family: 'Poppins', sans-serif;
+                        -webkit-tap-highlight-color: transparent;
+                }
+                .screen {
+                        display: none;
+                }
+                .active {
+                        display: flex;
+                }
+                /* Animação para a barra de tempo */
+                @keyframes shrink {
+                        from { width: 100%; }
+                        to { width: 0%; }
+                }
+                .timer-bar-animate {
+                        animation: shrink linear forwards;
+                }
+                /* Animação para a letra aparecer */
+                @keyframes pop-in {
+                        0% { transform: scale(0.5); opacity: 0; }
+                        100% { transform: scale(1); opacity: 1; }
+                }
+                .letter-pop {
+                        animation: pop-in 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+                }
+        </style>
+</head>
+<body class="bg-gray-900 text-white flex items-center justify-center min-h-screen p-4 overflow-hidden">
+        <div class="w-full max-w-md mx-auto">
+                <!-- TELA 1: CONFIGURAÇÃO INICIAL -->
+                <div id="setupScreen" class="screen active flex-col space-y-6">
+                        <h1 class="text-4xl font-bold text-center text-yellow-400">Tapalavras</h1>
+                        <p class="text-center text-gray-300">Edição Híbrida timer</p>
+                        <div class="bg-gray-800 p-6 rounded-xl shadow-lg space-y-4">
+                                <div>
+                                        <label for="player1Name" class="block text-sm font-medium text-gray-300">Jogador 1</label>
+                                        <input type="text" id="player1Name" class="mt-1 block w-full bg-gray-700 border border-gray-600 rounded-md shadow-sm py-2 px-3 text-white focus:outline-none focus:ring-yellow-500 focus:border-yellow-500" value="Jogador 1">
+                                </div>
+                                <div>
+                                        <label for="player2Name" class="block text-sm font-medium text-gray-300">Jogador 2</label>
+                                        <input type="text" id="player2Name" class="mt-1 block w-full bg-gray-700 border border-gray-600 rounded-md shadow-sm py-2 px-3 text-white focus:outline-none focus:ring-yellow-500 focus:border-yellow-500" value="Jogador 2">
+                                </div>
+                                <div>
+                                        <label for="winningScore" class="block text-sm font-medium text-gray-300">Vence com quantos pontos?</label>
+                                        <select id="winningScore" class="mt-1 block w-full bg-gray-700 border border-gray-600 rounded-md shadow-sm py-2 px-3 text-white focus:outline-none focus:ring-yellow-500 focus:border-yellow-500">
+                                                <option>3</option>
+                                                <option selected>5</option>
+                                                <option>7</option>
+                                        </select>
+                                </div>
+                        </div>
+                        <button id="startGameBtn" class="w-full bg-yellow-500 hover:bg-yellow-600 text-gray-900 font-bold py-3 px-4 rounded-xl shadow-lg transition-transform transform hover:scale-105">
+                                Iniciar Jogo
+                        </button>
+                </div>
+                <!-- TELA 2: JOGO PRINCIPAL -->
+                <div id="gameScreen" class="screen flex-col h-full w-full">
+                        <!-- Placar -->
+                        <div class="flex justify-between items-center w-full mb-4">
+                                <div id="player1Score" class="bg-blue-600 px-4 py-2 rounded-lg text-center shadow-md">
+                                        <p class="font-bold text-lg">Jogador 1</p>
+                                        <p class="text-2xl font-bold">0</p>
+                                </div>
+                                <div id="player2Score" class="bg-red-600 px-4 py-2 rounded-lg text-center shadow-md">
+                                        <p class="font-bold text-lg">Jogador 2</p>
+                                        <p class="text-2xl font-bold">0</p>
+                                </div>
+                        </div>
+                        <!-- Categoria -->
+                        <div class="bg-">
+                                <!-- ...continuação do conteúdo... -->
+                        </div>
+                </div>
+        </div>
+</body>
+</html>
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   
